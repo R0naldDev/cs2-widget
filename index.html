@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Stream Widget Generator</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oswald:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#060a13;--card:#111b2e;--cyan:#00e5ff;--pink:#ff2d6b;--green:#00ff88;--orange:#ff9100;--red:#ff4466;--tp:#e8edf5;--ts:#6b7fa3;--bd:rgba(100,140,200,.12);--ba:rgba(0,229,255,.4)}
+body{background:var(--bg);color:var(--tp);font-family:'Rajdhani',sans-serif;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(0,229,255,.06) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(255,45,107,.05) 0%,transparent 60%);pointer-events:none}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(100,140,200,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(100,140,200,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.page{position:relative;z-index:1}
+.hero{text-align:center;padding:40px 24px 30px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border:1px solid var(--bd);border-radius:100px;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:20px;background:rgba(0,229,255,.05)}
+.hero-badge .dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pg 2s ease-in-out infinite}
+@keyframes pg{0%,100%{box-shadow:0 0 0 0 rgba(0,255,136,.4)}50%{box-shadow:0 0 0 6px rgba(0,255,136,0)}}
+.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(46px,6.8vw,72px);font-weight:700;letter-spacing:3px;text-transform:uppercase;line-height:1.1;margin-bottom:12px}
+.gt{background:linear-gradient(135deg,var(--cyan),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:20px;color:var(--ts);max-width:620px;margin:0 auto;line-height:1.6}
+.main{max-width:1050px;margin:0 auto;padding:0 24px 60px;display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+@media(max-width:860px){.main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:24px;margin-bottom:16px}
+.ct{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.ic{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.ic.c{background:rgba(0,229,255,.12);color:var(--cyan)}.ic.p{background:rgba(255,45,107,.12);color:var(--pink)}.ic.g{background:rgba(0,255,136,.12);color:var(--green)}.ic.o{background:rgba(255,145,0,.12);color:var(--orange)}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ts);margin-bottom:7px}
+.fh{font-size:15px;color:var(--ts);margin-top:5px;opacity:.8;line-height:1.55}
+.fh a{color:var(--cyan);text-decoration:none}
+input[type="text"]{width:100%;padding:15px 16px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;color:var(--tp);font-family:'Share Tech Mono',monospace;font-size:18px;outline:none;transition:border-color .2s}
+input:focus{border-color:var(--ba)}input::placeholder{color:var(--ts);opacity:.4}
+.btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--cyan),#0091ff);color:#000;border:none;border-radius:8px;font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:transform .15s;margin-top:8px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,229,255,.3)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ti{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;cursor:pointer;user-select:none;font-size:16px;font-weight:600;gap:12px}
+.ti:hover{border-color:rgba(100,140,200,.25)}.ti.active{border-color:var(--ba);background:rgba(0,229,255,.04)}
+.ts{width:30px;height:16px;background:rgba(255,255,255,.1);border-radius:8px;position:relative;transition:background .2s;flex-shrink:0}
+.ts::after{content:'';width:12px;height:12px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .2s}
+.ti.active .ts{background:var(--cyan)}.ti.active .ts::after{transform:translateX(14px)}
+.sh{display:flex;justify-content:space-between;margin-bottom:5px}
+.svl{font-family:'Share Tech Mono',monospace;font-size:17px;color:var(--cyan)}
+input[type="range"]{width:100%;-webkit-appearance:none;height:3px;background:rgba(255,255,255,.1);border-radius:2px;outline:none;margin:4px 0}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--cyan);border-radius:50%;cursor:pointer;box-shadow:0 0 6px rgba(0,229,255,.4)}
+select{width:100%;padding:13px 14px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;color:var(--tp);font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:600;outline:none;cursor:pointer;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%236b7fa3'%3E%3Cpath d='M5 7L0 2h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.pp{position:sticky;top:20px}
+.pc{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:16px;min-height:120px;display:flex;align-items:center;justify-content:center}
+.pc iframe{border:none;width:100%;min-height:180px;border-radius:6px;background:transparent}
+.ub{display:flex;border-radius:8px;overflow:hidden;border:1px solid var(--bd);margin-top:10px}
+.ut{flex:1;padding:14px 16px;background:var(--bg);color:var(--ts);font-family:'Share Tech Mono',monospace;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.6}
+.uc{padding:14px 18px;background:var(--cyan);color:#000;border:none;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.uc:hover{background:#33ecff}.uc.ok{background:var(--green)}
+.ins{margin-top:12px;padding:14px;background:rgba(0,229,255,.03);border:1px solid rgba(0,229,255,.1);border-radius:10px}
+.ins h3{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.ins ol{padding-left:20px;font-size:16px;color:var(--ts);line-height:1.85}
+.ins code{background:rgba(0,229,255,.08);padding:2px 5px;border-radius:3px;font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--cyan)}
+.warn{margin-top:10px;padding:14px 16px;border-radius:8px;font-size:15px;line-height:1.65}
+.warn.orange{background:rgba(255,145,0,.06);border:1px solid rgba(255,145,0,.15);color:var(--orange)}
+.warn.red{background:rgba(255,68,102,.06);border:1px solid rgba(255,68,102,.15);color:var(--red)}
+.tl{font-size:15px;color:var(--ts);opacity:.78;margin-top:6px;font-style:italic;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="hero">
+    <div class="hero-badge"><div class="dot"></div>CS2 Widget Generator</div>
+    <h1><span class="gt">Stream Stats</span><br>Widget</h1>
+    <p>Widget personalizable de CS2 para OBS. Solo necesitas tu Steam ID.</p>
+  </section>
+  <div class="main">
+    <div>
+      <div class="card">
+        <div class="ct"><div class="ic c">🎮</div>Tu Steam ID</div>
+        <div class="fg">
+          <label class="fl">Steam64 ID</label>
+          <input type="text" id="sid" placeholder="76561198xxxxxxxxx" oninput="upd()">
+          <p class="fh">Tu Steam ID de 17 dígitos — <a href="https://steamid.io" target="_blank">steamid.io</a></p>
+        </div>
+        <button class="btn" onclick="upd()">Generar Widget</button>
+        <div class="warn red" style="margin-top:10px">
+          ⚠️ <strong>Requisito:</strong> Debes tener una cuenta en <a href="https://leetify.com" target="_blank" style="color:var(--cyan)">leetify.com</a> vinculada a tu Steam para que el widget pueda obtener tu Premier Elo y partidas de matchmaking.
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct"><div class="ic p">📊</div>Stats a Mostrar</div>
+        <div class="tg">
+          <div class="ti active" data-key="premier" onclick="tog(this)"><span>Premier Elo</span><div class="ts"></div></div>
+          <div class="ti active" data-key="faceit" onclick="tog(this)"><span>FACEIT Level</span><div class="ts"></div></div>
+          <div class="ti active" data-key="kd" onclick="tog(this)"><span>K/D Ratio</span><div class="ts"></div></div>
+          <div class="ti active" data-key="winrate" onclick="tog(this)"><span>Win Rate</span><div class="ts"></div></div>
+          <div class="ti active" data-key="matches" onclick="tog(this)"><span>Últimas Partidas</span><div class="ts"></div></div>
+          <div class="ti active" data-key="daily" onclick="tog(this)"><span>W/L del Día</span><div class="ts"></div></div>
+          <div class="ti active" data-key="progress" onclick="tog(this)"><span>Progreso Elo FACEIT</span><div class="ts"></div></div>
+          <div class="ti active" data-key="avatar" onclick="tog(this)"><span>Avatar</span><div class="ts"></div></div>
+        </div>
+        <p class="tl">💡 La barra de progreso es exclusiva de FACEIT. Las partidas combinan Premier + FACEIT ordenadas por fecha.</p>
+      </div>
+      <div class="card">
+        <div class="ct"><div class="ic g">🎨</div>Apariencia</div>
+        <div class="fg">
+          <div class="sh"><span class="fl">Opacidad</span><span class="svl" id="ov">85%</span></div>
+          <input type="range" id="iop" min="0" max="100" value="85" oninput="uop()">
+        </div>
+        <div class="fg"><label class="fl">Partidas</label><select id="imc" onchange="upd()"><option value="5">Últimas 5</option><option value="8" selected>Últimas 8</option><option value="10">Últimas 10</option></select></div>
+        <div class="fg"><label class="fl">Auto-refresh</label><select id="irf" onchange="upd()"><option value="30">30 seg</option><option value="60" selected>60 seg</option><option value="120">2 min</option><option value="300">5 min</option></select></div>
+      </div>
+    </div>
+    <div class="pp">
+      <div class="card">
+        <div class="ct"><div class="ic o">👁</div>Vista Previa</div>
+        <div class="pc"><iframe id="prf" src="about:blank"></iframe></div>
+      </div>
+      <div class="card">
+        <div class="ct"><div class="ic c">🔗</div>URL del Widget</div>
+        <p style="font-size:15px;color:var(--ts);margin-bottom:10px;line-height:1.6">Copia esta URL como <strong style="color:var(--tp)">Browser Source</strong> en OBS.</p>
+        <div class="ub"><div class="ut" id="ud">Ingresa tu Steam ID...</div><button class="uc" id="cb" onclick="cp()">Copiar</button></div>
+        <div class="ins">
+          <h3>Agregar a OBS</h3>
+          <ol>
+            <li>Copia la URL</li>
+            <li>En OBS → <code>Browser Source</code></li>
+            <li>Pega la URL</li>
+            <li>Ancho: <code>520</code> — Alto: <code>150</code></li>
+            <li>✅ Marca <code>"Refresh browser when scene becomes active"</code></li>
+          </ol>
+        </div>
+        <div class="warn orange">💡 En OBS, activa <strong>"Refresh browser when scene becomes active"</strong> para que el widget se actualice al cambiar de escena.</div>
+      </div>
+      <div style="text-align:center;padding:14px;font-size:13px;color:var(--ts);opacity:.58;letter-spacing:1px">
+        Data provided by Leetify & FACEIT
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const st={premier:true,faceit:true,kd:true,winrate:true,matches:true,daily:true,progress:true,avatar:true};
+function tog(el){el.classList.toggle('active');st[el.dataset.key]=el.classList.contains('active');upd();}
+function uop(){document.getElementById('ov').textContent=document.getElementById('iop').value+'%';upd();}
+function getUrl(){
+  const sid=document.getElementById('sid').value.trim();
+  const op=(document.getElementById('iop').value/100).toFixed(2);
+  // Widget is at /widget/ relative to this page
+  const base=location.href.replace(/[^/]*$/,'')+'widget/';
+  const p=new URLSearchParams();
+  if(sid)p.set('steamId',sid);
+  p.set('opacity',op);
+  p.set('matchCount',document.getElementById('imc').value);
+  p.set('refresh',document.getElementById('irf').value);
+  if(!st.premier)p.set('premier','0');
+  if(!st.faceit)p.set('faceit','0');
+  if(!st.kd)p.set('kd','0');
+  if(!st.winrate)p.set('winrate','0');
+  if(!st.matches)p.set('matches','0');
+  if(!st.daily)p.set('daily','0');
+  if(!st.progress)p.set('progress','0');
+  if(!st.avatar)p.set('avatar','0');
+  return`${base}?${p}`;
+}
+function upd(){const u=getUrl();document.getElementById('ud').textContent=u;document.getElementById('prf').src=u;}
+function cp(){navigator.clipboard.writeText(getUrl()).then(()=>{const b=document.getElementById('cb');b.textContent='¡Copiado!';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok');},2000);});}
+upd();
+</script>
+</body>
+</html>

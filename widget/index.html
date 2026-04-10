@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>CS2 Widget</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Oswald:wght@500;600;700&family=Share+Tech+Mono&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--op:0.85;--cyan:#00e5ff;--pink:#ff2d6b;--green:#00ff88;--red:#ff3b3b;--yellow:#ffd600;--orange:#ff9100;--tp:#fff;--ts:#8a9bb5;--bg:rgba(17,24,39,var(--op));--bd:rgba(100,140,200,.15)}
+body{background:transparent;font-family:'Rajdhani',sans-serif;color:var(--tp);overflow:hidden}
+.w{display:inline-flex;flex-direction:column;min-width:300px;max-width:540px;animation:fi .5s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hd{display:flex;align-items:center;gap:10px;padding:7px 14px;background:var(--bg);border:1px solid var(--bd);border-bottom:none;border-radius:10px 10px 0 0;position:relative;overflow:hidden}
+.hd::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--cyan));background-size:200% 100%;animation:sh 3s ease-in-out infinite}
+@keyframes sh{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.av{width:28px;height:28px;border-radius:6px;object-fit:cover;border:1px solid var(--bd)}
+.fl{width:22px;height:15px;border-radius:2px;object-fit:cover;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.nm{font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;flex:1}
+.ld{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 6px var(--green);animation:pd 2s ease-in-out infinite}
+@keyframes pd{0%,100%{opacity:1}50%{opacity:.4}}
+.sr{display:flex;background:var(--bg);border:1px solid var(--bd);border-top:none}
+.sb{flex:1;padding:6px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--bd)}
+.sb:last-child{border-right:none}
+.sl{font-size:8px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ts);margin-bottom:1px}
+.sv{font-family:'Share Tech Mono',monospace;font-size:18px;font-weight:700;line-height:1.1}
+.sv.pr{font-size:21px}.sv.fe{color:var(--orange)}.sv.kd{color:var(--green)}.sv.kd.bad{color:var(--red)}.sv.wr{color:var(--cyan)}
+.fb{display:flex;align-items:center;gap:6px}
+.fic{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 1px 4px rgba(0,0,0,.4))}
+.mr{display:flex;align-items:center;gap:4px;padding:5px 14px;background:var(--bg);border:1px solid var(--bd);border-top:none;justify-content:center}
+.mx{width:17px;height:17px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:9px}
+.mx.win{background:rgba(0,255,136,.12);color:var(--green);border:1px solid rgba(0,255,136,.35)}
+.mx.loss{background:rgba(255,59,59,.12);color:var(--red);border:1px solid rgba(255,59,59,.35)}
+.mx.draw{background:rgba(255,214,0,.12);color:var(--yellow);border:1px solid rgba(255,214,0,.35)}
+.md2{width:2px;height:2px;background:var(--ts);border-radius:50%;opacity:.3}
+.bp{display:flex;align-items:center;gap:10px;padding:5px 14px;background:var(--bg);border:1px solid var(--bd);border-top:none;border-radius:0 0 10px 10px;font-size:11px}
+.bp .dl{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ts);font-weight:600}
+.bp .dw{color:var(--green);font-family:'Share Tech Mono',monospace}
+.bp .ds{color:var(--red);font-family:'Share Tech Mono',monospace}
+.bp .sep{color:var(--ts);opacity:.2;margin:0 2px}
+.bp .pbar{flex:1;display:flex;flex-direction:column;gap:2px}
+.bp .plb{font-size:7px;letter-spacing:1px;text-transform:uppercase;color:var(--ts);font-weight:600;display:flex;justify-content:space-between}
+.bp .pv{font-family:'Share Tech Mono',monospace;color:var(--orange);font-size:9px}
+.pt{width:100%;height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.pfb{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--orange),var(--yellow));transition:width 1.2s ease;box-shadow:0 0 6px rgba(255,145,0,.3)}
+.lk{background:linear-gradient(90deg,rgba(255,255,255,.03) 25%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.03) 75%);background-size:200% 100%;animation:sk 1.5s ease-in-out infinite;border-radius:3px}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.er{padding:14px;text-align:center;color:var(--red);font-size:11px;background:var(--bg);border:1px solid rgba(255,59,59,.3);border-radius:10px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="w" id="widget">
+  <div id="ld" style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--bd)">
+    <div class="lk" style="width:50%;height:14px;margin-bottom:6px"></div>
+    <div class="lk" style="width:100%;height:30px;margin-bottom:5px"></div>
+    <div class="lk" style="width:70%;height:14px"></div>
+  </div>
+  <div id="wc" style="display:none">
+    <div class="hd">
+      <img class="av" id="avatar" src="" alt="" style="display:none">
+      <img class="fl" id="pflag" src="" alt="">
+      <span class="nm" id="pn">—</span>
+      <div class="ld"></div>
+    </div>
+    <div class="sr">
+      <div class="sb" id="blkP"><span class="sl">Premier</span><span class="sv pr" id="pe">—</span></div>
+      <div class="sb" id="blkF"><span class="sl">FACEIT</span><div class="fb"><img class="fic" id="fli" src="" alt=""><span class="sv fe" id="felo">—</span></div></div>
+      <div class="sb" id="blkK"><span class="sl">K/D</span><span class="sv kd" id="kd">—</span></div>
+      <div class="sb" id="blkW"><span class="sl">Win%</span><span class="sv wr" id="wr">—</span></div>
+    </div>
+    <div class="mr" id="sm"></div>
+    <div class="bp" id="sbp">
+      <span class="dl" id="sdl">Today</span>
+      <span class="dw" id="dw">0W</span><span class="sep">–</span><span class="ds" id="ddl">0L</span>
+      <div style="width:1px;height:12px;background:var(--bd);margin:0 4px"></div>
+      <div class="pbar" id="spb">
+        <div class="plb"><span>FACEIT Next Lvl</span><span class="pv" id="pnv">—</span></div>
+        <div class="pt"><div class="pfb" id="pfill" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const P=new URLSearchParams(location.search);
+const FK='01117863-bb3d-4658-850e-ddc7425883cd';
+const C={
+  sid:P.get('steamId')||P.get('steam_id')||'',
+  premier:P.get('premier')!=='0',faceit:P.get('faceit')!=='0',
+  kd:P.get('kd')!=='0',winrate:P.get('winrate')!=='0',
+  matches:P.get('matches')!=='0'&&P.get('history')!=='0',
+  daily:P.get('daily')!=='0',
+  progress:P.get('progress')!=='0',
+  avatar:P.get('avatar')!=='0',
+  op:parseFloat(P.get('opacity')||'0.85'),
+  ref:Math.max(parseInt(P.get('refresh')||'60'),30)*1000,
+  mc:parseInt(P.get('matchCount')||P.get('match_count')||'8'),
+};
+document.documentElement.style.setProperty('--op',C.op);
+
+// localStorage cache (2 min TTL — avoids 429)
+function lsG(k){try{const d=JSON.parse(localStorage.getItem('csw_'+k));if(d&&Date.now()-d.t<120000)return d.v;}catch(e){}return null;}
+function lsS(k,v){try{localStorage.setItem('csw_'+k,JSON.stringify({v,t:Date.now()}));}catch(e){}}
+
+function pColor(r){if(r>=30000)return'#f5a623';if(r>=25000)return'#ff4466';if(r>=20000)return'#d946ef';if(r>=15000)return'#a855f7';if(r>=10000)return'#6366f1';if(r>=5000)return'#90b4de';return'#b0b0b0';}
+const FNXT={1:501,2:751,3:901,4:1051,5:1201,6:1351,7:1531,8:1751,9:2001,10:99999};
+const FMIN={1:100,2:501,3:751,4:901,5:1051,6:1201,7:1351,8:1531,9:1751,10:2001};
+const FC={1:['#cdcdcd','#a0a0a0'],2:['#1ce400','#14a800'],3:['#1ce400','#14a800'],4:['#ffc800','#cca000'],5:['#ffc800','#cca000'],6:['#ffc800','#cca000'],7:['#ffc800','#cca000'],8:['#ff6309','#cc4e00'],9:['#ff6309','#cc4e00'],10:['#fe1f00','#cc1900']};
+function fIcon(l){const[c1,c2]=FC[l]||FC[1];return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 56"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><path d="M25 2L47 15L47 41L25 54L3 41L3 15Z" fill="url(#g)" stroke="${c2}" stroke-width="1.5"/><path d="M25 8L42 18L42 38L25 48L8 38L8 18Z" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="0.7"/><text x="25" y="33" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${l===10?13:15}" fill="#fff">${l}</text></svg>`);}
+function fProg(elo,lvl){if(!lvl||lvl>=10)return{to:0,pct:100};const n=FNXT[lvl]||2001,m=FMIN[lvl]||100;return{to:Math.max(n-elo,0),pct:Math.min(Math.max(((elo-m)/(n-m))*100,0),100)};}
+
+// === LEETIFY API (direct — no CORS on GitHub Pages) ===
+async function gLt(){
+  if(!C.sid)return null;const k='lt_'+C.sid;const c=lsG(k);if(c)return c;
+  try{const r=await fetch(`https://api-public.cs-prod.leetify.com/v3/profile?steam64_id=${C.sid}`);if(!r.ok)throw r.status;const d=await r.json();lsS(k,d);return d;}
+  catch(e){console.warn('LT profile:',e);return lsG(k);}
+}
+async function gLm(){
+  if(!C.sid)return null;const k='lm_'+C.sid;const c=lsG(k);if(c)return c;
+  try{const r=await fetch(`https://api-public.cs-prod.leetify.com/v3/profile/matches?steam64_id=${C.sid}`);if(!r.ok)throw r.status;const d=await r.json();lsS(k,d);return d;}
+  catch(e){console.warn('LT matches:',e);return lsG(k);}
+}
+
+// === FACEIT API ===
+async function gF(){
+  if(!C.sid)return null;
+  try{const r=await fetch(`https://open.faceit.com/data/v4/players?game=cs2&game_player_id=${C.sid}`,{headers:{'Authorization':`Bearer ${FK}`}});if(r.ok)return r.json();}catch(e){}
+  try{const r=await fetch(`https://open.faceit.com/data/v4/players?game=csgo&game_player_id=${C.sid}`,{headers:{'Authorization':`Bearer ${FK}`}});if(r.ok)return r.json();}catch(e){}
+  return null;
+}
+async function gFs(pid){
+  try{const r=await fetch(`https://open.faceit.com/data/v4/players/${pid}/stats/cs2`,{headers:{'Authorization':`Bearer ${FK}`}});if(r.ok)return r.json();}catch(e){}
+  try{const r=await fetch(`https://open.faceit.com/data/v4/players/${pid}/stats/csgo`,{headers:{'Authorization':`Bearer ${FK}`}});if(r.ok)return r.json();}catch(e){}
+  return null;
+}
+async function gFm(pid){
+  try{const r=await fetch(`https://open.faceit.com/data/v4/players/${pid}/history?game=cs2&limit=15`,{headers:{'Authorization':`Bearer ${FK}`}});if(r.ok)return r.json();}catch(e){}
+  return null;
+}
+function fmt(n){return n>=1000?n.toLocaleString('en-US'):String(n);}
+
+// Parse matches
+function pLm(arr,sid){
+  if(!Array.isArray(arr))return[];
+  return arr.map(g=>{const s=g.stats?.find(s=>s.steam64_id===sid);if(!s)return null;const w=s.rounds_won||0,l=s.rounds_lost||0;return{r:w>l?'win':w<l?'loss':'draw',d:g.finished_at||'',src:'premier',map:g.map_name||''};}).filter(Boolean);
+}
+function pFm(fm,pid){
+  if(!fm?.items?.length)return[];
+  return fm.items.map(m=>{const t1=m.teams?.faction1?.players?.some(p=>p.player_id===pid);const w=m.results?.winner;const ts=m.finished_at||m.started_at||0;return{r:w?(t1?(w==='faction1'?'win':'loss'):(w==='faction2'?'win':'loss')):'draw',d:ts>1e9?new Date(ts*1000).toISOString():'',src:'faceit',map:m.game_mode||''};});
+}
+
+function render(d){
+  const{f,fs,lt,fm,lm}=d;
+  document.getElementById('ld').style.display='none';
+  document.getElementById('wc').style.display='block';
+
+  // Avatar
+  if(C.avatar&&f?.avatar){const a=document.getElementById('avatar');a.src=f.avatar;a.style.display='block';a.onerror=()=>a.style.display='none';}
+
+  // Name & flag
+  document.getElementById('pn').textContent=lt?.name||f?.nickname||'Unknown';
+  const cc=f?.country||'';
+  if(cc)document.getElementById('pflag').src=`https://flagcdn.com/w40/${cc.toLowerCase()}.png`;
+  else document.getElementById('pflag').style.display='none';
+
+  // Premier
+  if(C.premier){const pr=lt?.ranks?.premier||0;const el=document.getElementById('pe');if(pr>0){el.textContent=fmt(pr);const c=pColor(pr);el.style.color=c;el.style.background='none';el.style.webkitTextFillColor=c;}else{el.textContent='—';el.style.color='var(--ts)';el.style.webkitTextFillColor='var(--ts)';}}
+  else document.getElementById('blkP').classList.add('hidden');
+
+  // FACEIT
+  if(C.faceit){
+    let elo=0,lvl=0;
+    if(f){const gd=f.games?.cs2||f.games?.csgo||{};elo=gd.faceit_elo||0;lvl=gd.skill_level||0;}
+    if(!elo){elo=lt?.ranks?.faceit_elo||0;lvl=lt?.ranks?.faceit||0;}
+    document.getElementById('felo').textContent=elo>0?fmt(elo):'—';
+    document.getElementById('fli').src=fIcon(lvl||1);
+    if(C.progress&&elo>0&&lvl>0){
+      if(lvl<10){const p=fProg(elo,lvl);document.getElementById('pnv').textContent=`${p.to} elo → Lv${lvl+1}`;setTimeout(()=>document.getElementById('pfill').style.width=`${p.pct}%`,400);}
+      else{document.getElementById('pnv').textContent='★ MAX';setTimeout(()=>document.getElementById('pfill').style.width='100%',400);}
+    }else{const e=document.getElementById('spb');if(e)e.style.display='none';}
+  }else{document.getElementById('blkF').classList.add('hidden');const e=document.getElementById('spb');if(e)e.style.display='none';}
+
+  // K/D
+  if(C.kd){let kd=0;if(fs?.lifetime)kd=parseFloat(fs.lifetime['Average K/D Ratio']||0);const el=document.getElementById('kd');el.textContent=kd>0?kd.toFixed(2):'—';if(kd<1&&kd>0)el.classList.add('bad');}
+  else document.getElementById('blkK').classList.add('hidden');
+
+  // Winrate
+  if(C.winrate){let wr=0;if(lt?.winrate!=null)wr=Math.round(lt.winrate*100);else if(fs?.lifetime)wr=parseInt(fs.lifetime['Win Rate %']||0);document.getElementById('wr').textContent=wr>0?`${wr}%`:'—';}
+  else document.getElementById('blkW').classList.add('hidden');
+
+  // Combined matches
+  let allM=[];
+  if(C.matches){
+    const mc=document.getElementById('sm');mc.innerHTML='';
+    allM=[...pLm(lm,C.sid),...pFm(fm,f?.player_id)].filter(m=>m.d);
+    allM.sort((a,b)=>new Date(b.d)-new Date(a.d));
+    allM=allM.slice(0,C.mc);
+    allM.forEach((m,i)=>{
+      if(i>0){const s=document.createElement('div');s.className='md2';mc.appendChild(s);}
+      const el=document.createElement('div');el.className=`mx ${m.r}`;
+      el.textContent=m.r==='win'?'W':m.r==='loss'?'L':'D';
+      el.title=`${m.src==='faceit'?'FACEIT':'Premier'}${m.map?' ('+m.map+')':''} ${new Date(m.d).toLocaleString()}`;
+      mc.appendChild(el);
+    });
+    if(!allM.length)mc.classList.add('hidden');
+  }else document.getElementById('sm').classList.add('hidden');
+
+  // Daily
+  if(C.daily&&allM.length>0){
+    const t=new Date();t.setHours(0,0,0,0);
+    const tm=allM.filter(m=>new Date(m.d).getTime()>=t.getTime());
+    document.getElementById('dw').textContent=`${tm.filter(m=>m.r==='win').length}W`;
+    document.getElementById('ddl').textContent=`${tm.filter(m=>m.r==='loss').length}L`;
+  }
+  if(!C.daily){['sdl','dw','ddl'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none';});const s=document.querySelector('.sep');if(s)s.style.display='none';}
+  if(!C.progress){const e=document.getElementById('spb');if(e)e.style.display='none';}
+  if(!C.daily&&!C.progress)document.getElementById('sbp').classList.add('hidden');
+}
+
+async function init(){
+  if(!C.sid){render({f:{nickname:'-R0nald',country:'ve',player_id:'d',avatar:'',games:{cs2:{faceit_elo:1736,skill_level:9}}},fs:{lifetime:{'Average K/D Ratio':'1.15','Win Rate %':'54'}},lt:{name:'-R0nald',winrate:0.6,ranks:{premier:25070,faceit:9,faceit_elo:1736}},fm:{items:[{teams:{faction1:{players:[{player_id:'d'}]}},results:{winner:'faction1'},finished_at:Math.floor(Date.now()/1000)},{teams:{faction1:{players:[{player_id:'d'}]}},results:{winner:'faction2'},finished_at:Math.floor(Date.now()/1000)-3600}]},lm:[{finished_at:new Date(Date.now()-1800000).toISOString(),map_name:'de_mirage',stats:[{steam64_id:'demo',rounds_won:13,rounds_lost:8}]},{finished_at:new Date(Date.now()-5400000).toISOString(),map_name:'de_nuke',stats:[{steam64_id:'demo',rounds_won:7,rounds_lost:13}]},{finished_at:new Date(Date.now()-9e6).toISOString(),map_name:'de_dust2',stats:[{steam64_id:'demo',rounds_won:13,rounds_lost:5}]},{finished_at:new Date(Date.now()-126e5).toISOString(),map_name:'de_inferno',stats:[{steam64_id:'demo',rounds_won:9,rounds_lost:13}]},{finished_at:new Date(Date.now()-162e5).toISOString(),map_name:'de_anubis',stats:[{steam64_id:'demo',rounds_won:13,rounds_lost:10}]},{finished_at:new Date(Date.now()-198e5).toISOString(),map_name:'de_mirage',stats:[{steam64_id:'demo',rounds_won:6,rounds_lost:13}]}]});return;}
+  try{
+    const f=await gF();
+    const lt=await gLt();
+    await new Promise(r=>setTimeout(r,400));
+    const lm=await gLm();
+    let fs=null,fm=null;
+    if(f?.player_id){[fs,fm]=await Promise.all([gFs(f.player_id),gFm(f.player_id)]);}
+    if(!f&&!lt){document.getElementById('ld').style.display='none';document.getElementById('widget').innerHTML='<div class="er">No data found. Check your Steam ID and make sure you have a Leetify account.</div>';return;}
+    render({f,fs,lt,fm,lm});
+  }catch(e){console.error(e);}
+}
+
+init();
+if(C.sid&&C.ref>0)setInterval(()=>{try{init();}catch(e){}},C.ref);
+</script>
+</body>
+</html>
